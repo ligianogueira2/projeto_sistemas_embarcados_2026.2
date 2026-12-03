@@ -14,7 +14,7 @@
 <br>
 
 <div align="center">
-<h4> | <a href="#contexto">Contexto</a> | <a href="#equipe">Equipe</a> | <a href="#desenvolvimento">Desenvolvimento</a> | <a href="#ferramentas">Ferramentas</a> | <a href="#creditos">Créditos</a> |</h4>
+<h4> | <a href="#contexto">Contexto</a> | <a href="#equipe">Equipe</a> | <a href="#etapas">Etapas</a> | <a href="#relatorio">Relatório</a> | <a href="#video">Vídeo</a> | <a href="#executar">Como executar</a> | <a href="#ferramentas">Ferramentas</a> | <a href="#creditos">Créditos</a> |</h4>
 </div>
 
 <p align="center">
@@ -23,15 +23,15 @@
 
 <h2 id="contexto"> 🧠 CONTEXTO E OBJETIVO</h2>
 
-<p>O projeto consiste no desenvolvimento de um sistema embarcado para controle e monitoramento do braço robótico industrial MagniBot (5/6 DOF), utilizando o microcontrolador ESP32-S3. A solução integra o acionamento dos servomotores por sinais PWM, sensores para detecção de objetos e monitoramento da força de preensão, além de sinalização visual do estado operacional por LED RGB WS2812.
+<p>O projeto consiste no desenvolvimento de um sistema embarcado para controle e monitoramento do braço robótico industrial MagniBot (5/6 DOF), utilizando o microcontrolador ESP32-S3. A solução integra o acionamento dos servomotores por sinais PWM, um sensor de distância para detecção de objetos e a sinalização visual do estado operacional por LED RGB WS2812. A arquitetura de hardware (blocos funcionais, mapeamento de pinos e alimentação) está documentada no <a href="./doc/Diagrama_de_Blocos.pdf">diagrama de blocos</a> e no <a href="./doc/Modelo_Esquematico.png">esquemático elétrico</a>.
 
 O sistema implementa um ciclo operacional automatizado composto por quatro estados: inatividade (IDLE), varredura para localização de objetos, conclusão da varredura e deslocamento para captura, transporte e depósito. O controle das operações é realizado por meio de um botão físico multifuncional, com suporte a acionamentos simples, duplos e longos, além de um botão de emergência com acionamento por interrupção de hardware.
 
-A instrumentação utiliza o sensor de distância ToF VL53L0X para detecção e localização de objetos e o sensor de corrente INA219 para monitoramento da atuação da garra e estimativa da força de preensão.
+A instrumentação utiliza o sensor de distância ToF VL53L0X para detecção e localização de objetos, ligado ao ESP32-S3 por I2C (GPIO11 e GPIO12), conforme o <a href="./doc/Modelo_Esquematico.png">esquemático</a>. Vale registrar que, durante o desenvolvimento, não foi possível fazer esse sensor funcionar: o firmware não o encontra no endereço I2C 0x29 e, por isso, o ciclo completo de varredura e captura não pôde ser validado. Os detalhes, as tentativas de diagnóstico e as hipóteses estão no <a href="./doc/Relatorio_Final.pdf">relatório do projeto</a>.
 
 Como complemento, o projeto prevê uma interface desktop integrada ao sistema via UART/USB-CDC, responsável por apresentar a telemetria em tempo real e um modelo tridimensional animado do braço robótico, reproduzindo suas articulações com base nos ângulos teóricos derivados dos sinais PWM. A interface também disponibiliza comandos virtuais para interação com o sistema.
 
-O objetivo é desenvolver uma solução embarcada integrada, capaz de controlar a movimentação do braço robótico, monitorar suas condições operacionais, oferecer mecanismos de segurança e demonstrar seu comportamento por meio de uma representação digital dinâmica.</p>
+O objetivo é desenvolver uma solução embarcada integrada, capaz de controlar a movimentação do braço robótico, oferecer mecanismos de segurança e demonstrar seu comportamento por meio de uma representação digital dinâmica. A análise da arquitetura, a justificativa das estratégias de implementação e os resultados obtidos (incluindo as limitações) estão reunidos no <a href="./doc/Relatorio_Final.pdf">relatório do projeto final</a>.</p>
 
 <p align="center">
   <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
@@ -54,9 +54,71 @@ O objetivo é desenvolver uma solução embarcada integrada, capaz de controlar 
 
 ### Etapa 1: Diagramas em Bloco e Esquemático 
 
-- ⚙️ **Diagrama em Blocos:** [`Diagrama em Blocos`](./doc/Diagrama_Bloco.png)
-- 💻 **Diagrama Esquemático:** [`Diagrama Esquemático`](./doc/Diagrama_Esquematico.png)
+O diagrama de blocos mostra a visão funcional do sistema (ESP32-S3, atuadores, sensor, botões, LED, fontes de 3V3 e 5V e as conexões USB para a interface digital e o monitor serial). O esquemático detalha as ligações elétricas, o mapeamento de pinos e os componentes passivos (resistores de pull-up do I2C e de pull-down dos botões). Ambos são analisados em detalhe nas seções 2 e 3 do [relatório do projeto](./doc/Relatorio_Final.pdf).
 
+- ⚙️ **Diagrama em Blocos:** [`Diagrama em Blocos`](./doc/Diagrama_de_Blocos.pdf)
+- 💻 **Diagrama Esquemático:** [`Diagrama Esquemático`](./doc/Modelo_Esquematico.png)
+
+<p align="center">
+  <img src="./doc/Modelo_Esquematico.png" alt="Esquemático elétrico do MagniBot" width="800"/>
+</p>
+
+### Etapa 2: Firmware e Interface 3D
+
+Desenvolvimento do firmware em C (ESP-IDF e FreeRTOS), com módulos para servos, botões, sensor ToF e LED, e da interface de Gêmeo Digital 3D em Python. As estratégias adotadas (PWM de 14 bits, máquina de estados, gestos do botão, parada de emergência por interrupção e telemetria teórica) estão justificadas na seção 3 do [relatório](./doc/Relatorio_Final.pdf).
+
+### Etapa 3: Relatório do Projeto Final
+
+- 📄 **Relatório:** [`Relatório do Projeto Final (PDF)`](./doc/Relatorio_Final.pdf)
+
+<p align="center">
+  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
+</p>
+
+<h2 id="relatorio"> 📄 RELATÓRIO DO PROJETO FINAL</h2>
+
+O [relatório do projeto final](./doc/Relatorio_Final.pdf) reúne:
+
+- a análise da arquitetura de hardware, a partir do [diagrama de blocos](./doc/Diagrama_de_Blocos.pdf) e do [esquemático](./doc/Modelo_Esquematico.png);
+- a justificativa das estratégias de implementação do firmware e da interface 3D;
+- os resultados obtidos e as limitações do projeto, em especial a falha na inicialização do sensor VL53L0X.
+
+<p align="center">
+  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
+</p>
+
+<h2 id="video"> 🎥 VÍDEO DE DEMONSTRAÇÃO</h2>
+
+Vídeo explicativo do projeto: <a href="https://youtu.be/VJhIDp68CJk">https://youtu.be/VJhIDp68CJk</a>
+
+<p align="center">
+  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
+</p>
+
+<h2 id="executar"> ▶️ COMO EXECUTAR O MODELO 3D (GÊMEO DIGITAL)</h2>
+
+A interface desktop (`modelo_3d.py`) mostra o modelo tridimensional do MagniBot e a telemetria, e envia os comandos virtuais (`CMD:START` e `CMD:ESTOP`) ao ESP32-S3.
+
+**1. Instale as bibliotecas** (recomenda-se usar um ambiente virtual):
+
+```bash
+pip install PySide6 pyqtgraph pyserial numpy numpy-stl PyOpenGL
+```
+
+**2. Conecte o ESP32-S3** ao computador pela porta USB-C usada para a interface digital (vista como `ACM0` no diagrama de blocos; no Linux costuma aparecer como `/dev/ttyACM0` e, no Windows, como `COMx`). O monitor serial pode ficar na outra porta USB-C.
+
+**3. Execute a interface**, a partir da pasta onde está o arquivo:
+
+```bash
+python modelo_3d.py
+```
+
+Observações:
+
+- A comunicação serial usa 115200 bps. Se a porta do seu computador for diferente da configurada no código, ajuste-a antes de executar.
+- A interface possui um simulador offline (`DemoSimulator`) para testar o modelo 3D sem o braço conectado.
+- O `numpy-stl` permite carregar as malhas CAD em `.STL`; sem elas, a interface usa uma geometria paramétrica de contingência.
+- O modelo exibe a pose **teórica** do braço, derivada dos sinais PWM comandados, e não uma medição real das juntas.
 
 <p align="center">
   <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
@@ -67,11 +129,12 @@ O objetivo é desenvolver uma solução embarcada integrada, capaz de controlar 
 - **Microcontrolador:** ESP32-S3 (ESP-IDF)
 - **Linguagem:** C
 - **Comunicação:** UART / USB-CDC
-- **Atuação:** Servomotores MG996R e SG90 (PWM)
-- **Sensores:** VL53L0X (ToF) / INA219 (Corrente)
+- **Atuação:** Servomotores MG995 e SG90 (PWM)
+- **Sensores:** VL53L0X (ToF)
 - **Sinalização:** LED RGB WS2812
 - **Simulador:** Wokwi Simulator
 - **IDE e Desenvolvimento:** VS Code
-- **Documentação e Diagramas:** PlantUML / Excalidraw
+- **Documentação e Diagramas:** PlantUML / Excalidraw / EasyEDA (esquemático)
+- **Relatório:** LaTeX
 - **Modelagem 3D e Interface:** Modelo tridimensional do MagniBot e interface desktop
 - **Versionamento:** Git / GitHub
