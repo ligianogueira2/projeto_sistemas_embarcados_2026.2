@@ -1,4 +1,7 @@
 <h1 align="center"> Sistemas Embarcados 2026.2 </h1>
+<p align="center"> 
+<img src="src\img\foto_robo.png" alt="Imagem inicial" width="600" height="300" />
+</p>
 <h4 align="center"> Projeto Final - Disciplina de Sistemas Embarcados 2026.2 </h4>
 <h4 align="center"> Engenharia de Computação/<a href="https://www.ifpb.edu.br/">IFPB</a> (ago - dez 2026) </h4>
 
@@ -11,8 +14,12 @@
 <br>
 
 <div align="center">
-<h4> | <a href="#contexto">Contexto</a> | <a href="#equipe">Equipe</a> | <a href="#etapas">Etapas</a> | <a href="#relatorio">Relatório</a> | <a href="#video">Vídeo</a> | <a href="#executar">Como executar</a> | <a href="#ferramentas">Ferramentas</a> | <a href="#creditos">Créditos</a> |</h4>
+<h4> | <a href="#contexto">Contexto</a> | <a href="#equipe">Equipe</a> | <a href="#etapas">Etapas</a> | <a href="#relatorio">Relatório</a> | <a href="#video">Vídeo</a> | <a href="#executar">Como executar</a> | <a href="#ferramentas">Ferramentas</a></h4>
 </div>
+
+<p align="center">
+  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
+</p>
 
 <h2 id="contexto"> 🧠 CONTEXTO E OBJETIVO</h2>
 
@@ -26,6 +33,10 @@ Como complemento, o projeto prevê uma interface desktop integrada ao sistema vi
 
 O objetivo é desenvolver uma solução embarcada integrada, capaz de controlar a movimentação do braço robótico, oferecer mecanismos de segurança e demonstrar seu comportamento por meio de uma representação digital dinâmica. A análise da arquitetura, a justificativa das estratégias de implementação e os resultados obtidos (incluindo as limitações) estão reunidos no <a href="./doc/Relatorio_Final.pdf">relatório do projeto final</a>.</p>
 
+<p align="center">
+  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
+</p>
+
 <h2 id="equipe"> 👥 EQUIPE</h2>
 
 - **Aluna/dev:** <a href="">Agatha Soares Neves</a>
@@ -34,6 +45,10 @@ O objetivo é desenvolver uma solução embarcada integrada, capaz de controlar 
 - **Aluno/dev:** <a href="">Edriel Jose Pacifico Gama</a>
 
 - **Prof. Dr. responsável:** <a href="https://www.escavador.com/sobre/1746665/alexandre-sales-vasconcelos">Alexandre Sales Vasconcelos</a>
+
+<p align="center">
+  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
+</p>
 
 <h2 id="etapas"> 📑 ETAPAS DE DESENVOLVIMENTO</h2>
 
@@ -52,17 +67,29 @@ Desenvolvimento do firmware em C (ESP-IDF e FreeRTOS), com módulos para servos,
 
 - 📄 **Relatório:** [`Relatório do Projeto Final (PDF)`](./doc/Relatorio_Final.pdf)
 
+<p align="center">
+  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
+</p>
+
 <h2 id="relatorio"> 📄 RELATÓRIO DO PROJETO FINAL</h2>
 
 O [relatório do projeto final](./doc/Relatorio_Final.pdf) reúne:
 
-- a análise da arquitetura de hardware, a partir do [diagrama de blocos](./doc/Diagrama_de_Blocos.pdf) e do [esquemático](./doc/Modelo_Esquematico.png);
-- a justificativa das estratégias de implementação do firmware e da interface 3D;
-- os resultados obtidos e as limitações do projeto, em especial a falha na inicialização do sensor VL53L0X.
+- A análise da arquitetura de hardware, a partir do [diagrama de blocos](./doc/Diagrama_de_Blocos.pdf) e do [esquemático](./doc/Modelo_Esquematico.png);
+- A justificativa das estratégias de implementação do firmware e da interface 3D;
+- Os resultados obtidos e as limitações do projeto, em especial a falha na inicialização do sensor VL53L0X.
+
+<p align="center">
+  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
+</p>
 
 <h2 id="video"> 🎥 VÍDEO DE DEMONSTRAÇÃO</h2>
 
 Vídeo explicativo do projeto: <a href="https://youtu.be/VJhIDp68CJk">https://youtu.be/VJhIDp68CJk</a>
+
+<p align="center">
+  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
+</p>
 
 <h2 id="executar"> ▶️ COMO EXECUTAR O MODELO 3D (GÊMEO DIGITAL)</h2>
 
@@ -91,6 +118,10 @@ Observações:
 - A interface possui um simulador offline (`DemoSimulator`) para testar o modelo 3D sem o braço conectado.
 - O `numpy-stl` permite carregar as malhas CAD em `.STL`; sem elas, a interface usa uma geometria paramétrica de contingência.
 - O modelo exibe a pose **teórica** do braço, derivada dos sinais PWM comandados, e não uma medição real das juntas.
+
+<p align="center">
+  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
+</p>
 
 <h2 id="ferramentas"> 🛠️ FERRAMENTAS E TECNOLOGIAS UTILIZADAS</h2>
 
