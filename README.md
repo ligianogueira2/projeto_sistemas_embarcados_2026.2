@@ -1,7 +1,4 @@
 <h1 align="center"> Sistemas Embarcados 2026.2 </h1>
-<p align="center"> 
-<img src="src\img\foto_robo.png" alt="Imagem inicial" width="600" height="300" />
-</p>
 <h4 align="center"> Projeto Final - Disciplina de Sistemas Embarcados 2026.2 </h4>
 <h4 align="center"> Engenharia de Computação/<a href="https://www.ifpb.edu.br/">IFPB</a> (ago - dez 2026) </h4>
 
@@ -17,10 +14,6 @@
 <h4> | <a href="#contexto">Contexto</a> | <a href="#equipe">Equipe</a> | <a href="#etapas">Etapas</a> | <a href="#relatorio">Relatório</a> | <a href="#video">Vídeo</a> | <a href="#executar">Como executar</a> | <a href="#ferramentas">Ferramentas</a> | <a href="#creditos">Créditos</a> |</h4>
 </div>
 
-<p align="center">
-  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
-</p>
-
 <h2 id="contexto"> 🧠 CONTEXTO E OBJETIVO</h2>
 
 <p>O projeto consiste no desenvolvimento de um sistema embarcado para controle e monitoramento do braço robótico industrial MagniBot (5/6 DOF), utilizando o microcontrolador ESP32-S3. A solução integra o acionamento dos servomotores por sinais PWM, um sensor de distância para detecção de objetos e a sinalização visual do estado operacional por LED RGB WS2812. A arquitetura de hardware (blocos funcionais, mapeamento de pinos e alimentação) está documentada no <a href="./doc/Diagrama_de_Blocos.pdf">diagrama de blocos</a> e no <a href="./doc/Modelo_Esquematico.png">esquemático elétrico</a>.
@@ -33,22 +26,14 @@ Como complemento, o projeto prevê uma interface desktop integrada ao sistema vi
 
 O objetivo é desenvolver uma solução embarcada integrada, capaz de controlar a movimentação do braço robótico, oferecer mecanismos de segurança e demonstrar seu comportamento por meio de uma representação digital dinâmica. A análise da arquitetura, a justificativa das estratégias de implementação e os resultados obtidos (incluindo as limitações) estão reunidos no <a href="./doc/Relatorio_Final.pdf">relatório do projeto final</a>.</p>
 
-<p align="center">
-  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
-</p>
-
 <h2 id="equipe"> 👥 EQUIPE</h2>
 
-* **Aluna/dev:** <a href="">Agatha Soares Neves</a>
-* **Aluna/dev:** <a href="http://lattes.cnpq.br/2405746986360435">Anna Lígia Alves Nogueira</a>
-* **Aluno/dev:** <a href="">Diogo Roberto Santos Lira</a>
-* **Aluno/dev:** <a href="">Edriel Jose Pacifico Gama</a>
+- **Aluna/dev:** <a href="">Agatha Soares Neves</a>
+- **Aluna/dev:** <a href="http://lattes.cnpq.br/2405746986360435">Anna Lígia Alves Nogueira</a>
+- **Aluno/dev:** <a href="">Diogo Roberto Santos Lira</a>
+- **Aluno/dev:** <a href="">Edriel Jose Pacifico Gama</a>
 
-* **Prof. Dr. responsável:** <a href="https://www.escavador.com/sobre/1746665/alexandre-sales-vasconcelos">Alexandre Sales Vasconcelos</a>
-
-<p align="center">
-  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
-</p>
+- **Prof. Dr. responsável:** <a href="https://www.escavador.com/sobre/1746665/alexandre-sales-vasconcelos">Alexandre Sales Vasconcelos</a>
 
 <h2 id="etapas"> 📑 ETAPAS DE DESENVOLVIMENTO</h2>
 
@@ -59,10 +44,6 @@ O diagrama de blocos mostra a visão funcional do sistema (ESP32-S3, atuadores, 
 - ⚙️ **Diagrama em Blocos:** [`Diagrama em Blocos`](./doc/Diagrama_de_Blocos.pdf)
 - 💻 **Diagrama Esquemático:** [`Diagrama Esquemático`](./doc/Modelo_Esquematico.png)
 
-<p align="center">
-  <img src="./doc/Modelo_Esquematico.png" alt="Esquemático elétrico do MagniBot" width="800"/>
-</p>
-
 ### Etapa 2: Firmware e Interface 3D
 
 Desenvolvimento do firmware em C (ESP-IDF e FreeRTOS), com módulos para servos, botões, sensor ToF e LED, e da interface de Gêmeo Digital 3D em Python. As estratégias adotadas (PWM de 14 bits, máquina de estados, gestos do botão, parada de emergência por interrupção e telemetria teórica) estão justificadas na seção 3 do [relatório](./doc/Relatorio_Final.pdf).
@@ -70,10 +51,6 @@ Desenvolvimento do firmware em C (ESP-IDF e FreeRTOS), com módulos para servos,
 ### Etapa 3: Relatório do Projeto Final
 
 - 📄 **Relatório:** [`Relatório do Projeto Final (PDF)`](./doc/Relatorio_Final.pdf)
-
-<p align="center">
-  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
-</p>
 
 <h2 id="relatorio"> 📄 RELATÓRIO DO PROJETO FINAL</h2>
 
@@ -83,17 +60,9 @@ O [relatório do projeto final](./doc/Relatorio_Final.pdf) reúne:
 - a justificativa das estratégias de implementação do firmware e da interface 3D;
 - os resultados obtidos e as limitações do projeto, em especial a falha na inicialização do sensor VL53L0X.
 
-<p align="center">
-  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
-</p>
-
 <h2 id="video"> 🎥 VÍDEO DE DEMONSTRAÇÃO</h2>
 
 Vídeo explicativo do projeto: <a href="https://youtu.be/VJhIDp68CJk">https://youtu.be/VJhIDp68CJk</a>
-
-<p align="center">
-  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
-</p>
 
 <h2 id="executar"> ▶️ COMO EXECUTAR O MODELO 3D (GÊMEO DIGITAL)</h2>
 
@@ -105,30 +74,29 @@ A interface desktop (`modelo_3d.py`) mostra o modelo tridimensional do MagniBot 
 pip install PySide6 pyqtgraph pyserial numpy numpy-stl PyOpenGL
 ```
 
-**2. Conecte o ESP32-S3** ao computador pela porta USB-C usada para a interface digital (vista como `ACM0` no diagrama de blocos; no Linux costuma aparecer como `/dev/ttyACM0` e, no Windows, como `COMx`). O monitor serial pode ficar na outra porta USB-C.
+**2. Conecte as duas portas USB-C do ESP32-S3 ao computador:** é necessário utilizar **dois cabos USB** conectados simultaneamente da ESP32-S3 para o PC, separando a comunicação em duas interfaces seriais distintas:
+
+- **Porta `ACM0` — Gêmeo Digital:** exclusiva para a comunicação com a interface 3D (`modelo_3d.py`), responsável pela telemetria e envio de comandos (no Linux aparece como `/dev/ttyACM0` e, no Windows, como uma das portas `COMx`).
+- **Porta `ACM1` — Monitor Serial:** exclusiva para o monitor serial, usada para visualizar logs e mensagens de depuração do firmware (no Linux aparece como `/dev/ttyACM1` e, no Windows, como a segunda porta `COMx`).
 
 **3. Execute a interface**, a partir da pasta onde está o arquivo:
 
 ```bash
-python modelo_3d.py
+python3 modelo_3d.py
 ```
 
 Observações:
 
-- A comunicação serial usa 115200 bps. Se a porta do seu computador for diferente da configurada no código, ajuste-a antes de executar.
+- A comunicação serial usa 115200 bps. Certifique-se de que a interface 3D esteja apontando para a porta `ACM0` (ou a `COMx` equivalente) e o monitor serial para a `ACM1`; caso o sistema operacional atribua nomes diferentes, ajuste a porta no código antes de executar.
 - A interface possui um simulador offline (`DemoSimulator`) para testar o modelo 3D sem o braço conectado.
 - O `numpy-stl` permite carregar as malhas CAD em `.STL`; sem elas, a interface usa uma geometria paramétrica de contingência.
 - O modelo exibe a pose **teórica** do braço, derivada dos sinais PWM comandados, e não uma medição real das juntas.
-
-<p align="center">
-  <img src="./src/img/fundo.png" alt="divisor" width="100%" height="5px">
-</p>
 
 <h2 id="ferramentas"> 🛠️ FERRAMENTAS E TECNOLOGIAS UTILIZADAS</h2>
 
 - **Microcontrolador:** ESP32-S3 (ESP-IDF)
 - **Linguagem:** C
-- **Comunicação:** UART / USB-CDC
+- **Comunicação:** Dupla interface UART / USB-CDC (`ACM0` para o Gêmeo Digital e `ACM1` para o Monitor Serial)
 - **Atuação:** Servomotores MG995 e SG90 (PWM)
 - **Sensores:** VL53L0X (ToF)
 - **Sinalização:** LED RGB WS2812
