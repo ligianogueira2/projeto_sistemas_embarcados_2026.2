@@ -1,3 +1,0 @@
-CompileFlags:
-  CompilationDatabase: /home/agatha/Documents/esp-ide/projeto_final/build
-  Remove: [-m*, -f*]
